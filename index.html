@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Responsive viewport and title for VTU 1BCS305 DSA Practice Exam Portal -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA Practice Portal — VTU 1BCS305 (Modules 01–05)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom styling for smooth transitions, custom scrollbars, and exam states */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .option-card {
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .option-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-pill {
+      transition: all 0.15s ease;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+  <!-- Top Examination Portal Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center font-extrabold text-white shadow-lg shadow-indigo-500/20">
+          1B
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-sm sm:text-base font-extrabold tracking-tight text-white">DSA PRACTICE PORTAL</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              VTU • 1BCS305
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">2nd Year Data Structures &amp; Applications • Modules 01–05</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Live Exam Timer Readout (visible during exam) -->
+        <div id="header-timer-box" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-sm font-mono font-bold text-cyan-300">
+          <span id="timer-mode-badge" class="text-[11px] uppercase px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300">CD</span>
+          <span id="header-timer-display">45:00</span>
+          <button id="header-pause-btn" type="button" class="text-xs px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+            Pause
+          </button>
+        </div>
+
+        <!-- Theme Switcher -->
+        <button id="theme-toggle-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 transition" title="Toggle Dark / Light Theme">
+          Light Mode
+        </button>
+
+        <!-- Dashboard Return Button -->
+        <button id="home-btn" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+          Modules
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- ==================== VIEW 1: MODULE SELECTION DASHBOARD ==================== -->
+    <section id="dashboard-view" class="fade-in space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/50 p-6 sm:p-8 shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span>2025 VTU Scheme</span>
+              <span>•</span>
+              <span>20 Questions Per Test (10 MCQ + 10 Descriptive)</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              AI-Based DSA Practice Examination Platform
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Select any VTU <strong>1BCS305</strong> module or an <strong>All Modules Mix</strong> to generate a fresh 20-question exam every time. Questions and MCQ choices are randomized on each attempt with Bloom's Taxonomy and difficulty tags.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+              <div class="text-xs text-slate-400">MCQ Pool</div>
+              <div id="total-mcq-count" class="text-xl font-extrabold text-indigo-400 mt-0.5">50+</div>
+              <div class="text-[11px] text-slate-500">4 choices (a–d)</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+              <div class="text-xs text-slate-400">Descriptive Pool</div>
+              <div id="total-desc-count" class="text-xl font-extrabold text-cyan-400 mt-0.5">50+</div>
+              <div class="text-[11px] text-slate-500">Rubric &amp; model key</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+              <div class="text-xs text-slate-400">Per Attempt</div>
+              <div class="text-xl font-extrabold text-emerald-400 mt-0.5">20 Qs</div>
+              <div class="text-[11px] text-slate-500">10 MCQ + 10 Desc</div>
+            </div>
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5">
+              <div class="text-xs text-slate-400">Attempts Logged</div>
+              <div id="attempts-count-stat" class="text-xl font-extrabold text-amber-400 mt-0.5">0</div>
+              <div class="text-[11px] text-slate-500">Fresh shuffle each run</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exam Configuration Bar (Timer, Difficulty Filter, Bloom Filter) -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 shadow-lg">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4">Test Session Configuration</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Timer Configuration -->
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-2.5">
+            <label for="timer-duration-select" class="block text-xs font-bold uppercase tracking-wider text-cyan-300">
+              Examination Timer
+            </label>
+            <select id="timer-duration-select" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+              <option value="0">No Timer (Untimed Practice)</option>
+              <option value="1800">30 Minutes Countdown</option>
+              <option value="2700" selected>45 Minutes Countdown</option>
+              <option value="3600">60 Minutes Countdown</option>
+              <option value="-1">Stopwatch (Count Up)</option>
+            </select>
+            <p class="text-xs text-slate-400">Includes pause/resume and auto-submit option when countdown finishes.</p>
+          </div>
+
+          <!-- Difficulty Focus -->
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-2.5">
+            <label for="difficulty-filter-select" class="block text-xs font-bold uppercase tracking-wider text-amber-300">
+              Difficulty Mix
+            </label>
+            <select id="difficulty-filter-select" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+              <option value="Balanced" selected>Balanced Mix (Easy, Medium &amp; Hard)</option>
+              <option value="Easy">Focus: Easy</option>
+              <option value="Medium">Focus: Medium</option>
+              <option value="Hard">Focus: Hard</option>
+            </select>
+            <p class="text-xs text-slate-400">Prioritizes selected difficulty and fills remaining slots from the module pool.</p>
+          </div>
+
+          <!-- Bloom's Taxonomy Focus -->
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-2.5">
+            <label for="bloom-filter-select" class="block text-xs font-bold uppercase tracking-wider text-violet-300">
+              Bloom's Taxonomy Focus
+            </label>
+            <select id="bloom-filter-select" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+              <option value="All" selected>All Levels (Remember to Analyze)</option>
+              <option value="Remember">Remember (L1)</option>
+              <option value="Understand">Understand (L2)</option>
+              <option value="Apply">Apply (L3)</option>
+              <option value="Analyze">Analyze (L4)</option>
+            </select>
+            <p class="text-xs text-slate-400">Every question displays its Difficulty and Bloom's level during the exam.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 01–05 Cards + All Modules Mix -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-lg font-bold text-white">Select a Module to Start a 20-Question Test</h2>
+          <span class="text-xs text-slate-400">10 MCQs (1 mark each) + 10 Descriptive (3 marks each) = 40 Marks Total</span>
+        </div>
+
+        <div id="module-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Recent Session History (if any) -->
+      <div id="history-section" class="hidden rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">Recent Practice Attempts</h3>
+          <button id="clear-history-btn" type="button" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">
+            Clear History
+          </button>
+        </div>
+        <div id="history-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE EXAMINATION VIEW ==================== -->
+    <section id="exam-view" class="hidden fade-in space-y-5">
+      <!-- Top Exam Status & Progress Bar -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/95 p-4 sm:p-5 shadow-lg space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="exam-module-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                Module 01
+              </span>
+              <span id="exam-section-label" class="text-xs font-semibold text-cyan-300">
+                Section A: Multiple-Choice Questions (Q1–Q10)
+              </span>
+            </div>
+            <h2 id="exam-title" class="text-lg sm:text-xl font-extrabold text-white mt-1">
+              VTU 1BCS305 Practice Exam
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="reshuffle-test-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+              New Random Set
+            </button>
+            <button id="open-submit-modal-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition">
+              Submit Examination
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span id="answered-progress-text">0 of 20 questions attempted</span>
+          <span id="progress-percent-text">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
+          <div id="exam-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Main Exam Layout: Question Navigator + Active Question Stage -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Navigator Sidebar (Q1–Q20) -->
+        <aside class="lg:col-span-4 rounded-2xl border border-slate-800 bg-slate-900/90 p-4 shadow-lg space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Question Navigator</h3>
+            <span class="text-[11px] text-slate-400">Click to jump</span>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 mb-2">MCQs (1–10 • 1m each)</div>
+            <div id="mcq-nav-grid" class="grid grid-cols-5 gap-2"></div>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-2">Descriptive (11–20 • 3m each)</div>
+            <div id="desc-nav-grid" class="grid grid-cols-5 gap-2"></div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800 flex flex-wrap gap-3 text-[11px] text-slate-400">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Current
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500/25 border border-emerald-400 inline-block"></span> Attempted
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-800 border border-slate-700 inline-block"></span> Unattempted
+            </span>
+          </div>
+        </aside>
+
+        <!-- Active Question Card -->
+        <div class="lg:col-span-8 rounded-2xl border border-slate-800 bg-slate-900/95 p-5 sm:p-7 shadow-xl space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="q-number-badge" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-slate-800 text-white border border-slate-700">
+                Question 1 / 20
+              </span>
+              <span id="q-type-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                MCQ • 1 Mark
+              </span>
+              <span id="q-module-tag" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800/90 text-slate-300 border border-slate-700">
+                Module 01
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="q-difficulty-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold">Medium</span>
+              <span id="q-bloom-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                Understand
+              </span>
+            </div>
+          </div>
+
+          <!-- Question Prompt -->
+          <div class="space-y-2">
+            <h3 id="q-prompt-text" class="text-base sm:text-lg font-bold text-white leading-relaxed"></h3>
+            <p id="q-hint-text" class="text-xs text-slate-400"></p>
+          </div>
+
+          <!-- MCQ Choices Container -->
+          <div id="mcq-options-container" class="space-y-2.5"></div>
+
+          <!-- Descriptive Answer Input Container -->
+          <div id="desc-input-container" class="hidden space-y-2">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <label for="desc-answer-textarea" class="font-semibold text-slate-200">
+                Type your written answer (include key definitions, steps, or complexities):
+              </label>
+              <span id="desc-word-count" class="font-mono">0 words</span>
+            </div>
+            <textarea
+              id="desc-answer-textarea"
+              rows="7"
+              placeholder="Write a clear, structured exam answer here..."
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 p-3.5 text-sm text-white placeholder-slate-500 leading-relaxed focus:outline-none"
+            ></textarea>
+          </div>
+
+          <!-- Prev / Clear / Next Controls -->
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center gap-2">
+              <button id="prev-q-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                ← Previous
+              </button>
+              <button id="clear-q-btn" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-transparent hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 transition">
+                Clear Response
+              </button>
+            </div>
+
+            <button id="next-q-btn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition">
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SUBMISSION & RESULTS ANALYTICS ==================== -->
+    <section id="results-view" class="hidden fade-in space-y-6">
+      <!-- Score & Performance Hero -->
+      <div class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 p-6 sm:p-8 shadow-xl">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="res-module-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                Module 01
+              </span>
+              <span id="res-performance-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                Strong Performance
+              </span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Examination Submitted — Results &amp; Review</h2>
+            <p id="res-summary-note" class="text-sm text-slate-300 max-w-2xl"></p>
+          </div>
+
+          <div class="flex items-center gap-3 flex-wrap">
+            <button id="retake-fresh-btn" type="button" class="px-5 py-3 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 transition">
+              Retake Test (Fresh Questions)
+            </button>
+            <button id="back-to-modules-btn" type="button" class="px-4 py-3 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+              All Modules
+            </button>
+          </div>
+        </div>
+
+        <!-- Score Breakdown Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-4">
+            <div class="text-xs font-semibold text-slate-400 uppercase">Estimated Total Score</div>
+            <div id="res-total-score" class="text-2xl font-extrabold text-white mt-1">0 / 40</div>
+            <div id="res-percentage" class="text-xs font-semibold text-emerald-400 mt-0.5">0%</div>
+          </div>
+
+          <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-4">
+            <div class="text-xs font-semibold text-slate-400 uppercase">Auto-Graded MCQs</div>
+            <div id="res-mcq-score" class="text-2xl font-extrabold text-indigo-400 mt-1">0 / 10</div>
+            <div id="res-mcq-detail" class="text-xs text-slate-400 mt-0.5">1 mark per question</div>
+          </div>
+
+          <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-4">
+            <div class="text-xs font-semibold text-slate-400 uppercase">Descriptive Rubric Score</div>
+            <div id="res-desc-score" class="text-2xl font-extrabold text-cyan-400 mt-1">0 / 30</div>
+            <div id="res-desc-detail" class="text-xs text-slate-400 mt-0.5">Keyword match + self-rating</div>
+          </div>
+
+          <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-4">
+            <div class="text-xs font-semibold text-slate-400 uppercase">Time Taken</div>
+            <div id="res-time-taken" class="text-2xl font-extrabold text-amber-400 mt-1">00:00</div>
+            <div class="text-xs text-slate-400 mt-0.5">20 questions total</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Difficulty & Module Breakdown -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3">Performance by Difficulty</h3>
+          <div id="difficulty-breakdown-list" class="space-y-3"></div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-3">Coverage by Module &amp; Bloom's Level</h3>
+          <div id="module-bloom-breakdown-list" class="space-y-2.5 text-sm"></div>
+        </div>
+      </div>
+
+      <!-- Detailed Question-by-Question Review Filter -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="text-base font-bold text-white">Detailed Answer Key &amp; Explanations (All 20 Questions)</h3>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white" data-review-filter="ALL">All (20)</button>
+            <button type="button" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700" data-review-filter="MCQ">MCQs (10)</button>
+            <button type="button" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700" data-review-filter="DESC">Descriptive (10)</button>
+            <button type="button" class="review-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700" data-review-filter="IMPROVE">Needs Attention</button>
+          </div>
+        </div>
+
+        <div id="results-review-list" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Submission Confirmation Modal (No browser alert/confirm) -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl space-y-4 fade-in">
+      <h3 class="text-lg font-extrabold text-white">Submit Examination?</h3>
+      <p id="submit-modal-summary" class="text-sm text-slate-300 leading-relaxed"></p>
+      <div id="submit-modal-warning" class="hidden rounded-xl bg-amber-500/15 border border-amber-500/30 p-3 text-xs text-amber-200"></div>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="cancel-submit-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+          Keep Writing
+        </button>
+        <button id="confirm-submit-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+          Confirm Submit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Status Banner for Non-Blocking Notifications -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-xl bg-slate-800 border border-indigo-500/40 text-white px-4 py-3 text-xs sm:text-sm font-semibold shadow-2xl fade-in"></div>
+
+  <script>
+    // =========================================================================
+    // VTU 1BCS305 (2025 Scheme) SYLLABUS METADATA (MODULES 01–05)
+    // =========================================================================
+    const MODULES_META = [
+      {
+        id: "M1",
+        code: "Module 01",
+        title: "Introduction, Pointers, Arrays, Structures & Sparse Matrices",
+        topics: [
+          "Primitive vs Non-Primitive Data Structures",
+          "Pointers & Dynamic Memory Allocation (malloc, calloc, realloc, free)",
+          "Arrays & Dynamically Allocated Arrays",
+          "Structures & Unions, Polynomials",
+          "Sparse Matrices (Triplet Representation & Transpose)"
+        ],
+        accent: "from-indigo-500 to-blue-500"
+      },
+      {
+        id: "M2",
+        code: "Module 02",
+        title: "Stacks & Linear Queues",
+        topics: [
+          "Stack Definition & Operations (push, pop, peek/top)",
+          "Static Array & Dynamic Array Stack Representation",
+          "Polish Notation (Infix, Prefix, Postfix)",
+          "Infix to Postfix Conversion & Postfix Evaluation",
+          "Queue Definition, Array Representation & Operations"
+        ],
+        accent: "from-violet-500 to-indigo-500"
+      },
+      {
+        id: "M3",
+        code: "Module 03",
+        title: "Circular Queues, Multiple Stacks/Queues & Linked Lists",
+        topics: [
+          "Circular Queues & Dynamic Circular Arrays",
+          "Multiple Stacks & Multiple Queues in a Single Array",
+          "Singly Linked Lists, Chains & Linked Stacks/Queues",
+          "Sparse Matrix Linked Representation",
+          "Doubly Linked Lists & Additional List Operations"
+        ],
+        accent: "from-cyan-500 to-teal-500"
+      },
+      {
+        id: "M4",
+        code: "Module 04",
+        title: "Trees, Traversals, Threaded Trees & Binary Search Trees",
+        topics: [
+          "Tree Terminology, Binary Trees & Structural Properties",
+          "Array & Linked Representation of Binary Trees",
+          "Preorder, Inorder & Postorder Traversals",
+          "Threaded Binary Trees (Right/Left/Full Threading)",
+          "Binary Search Trees (Search, Insert, Delete) & Catalan Counting"
+        ],
+        accent: "from-emerald-500 to-teal-500"
+      },
+      {
+        id: "M5",
+        code: "Module 05",
+        title: "Graphs, Hashing, Priority Queues & Leftist Trees",
+        topics: [
+          "Graph ADT, Representations & Elementary Operations (BFS, DFS)",
+          "Hashing Introduction, Static Hashing & Collision Resolution",
+          "Dynamic Hashing (Extendible & Linear Hashing)",
+          "Single-Ended & Double-Ended Priority Queues (Min/Max/DEPQ)",
+          "Leftist Trees (NPL, Heap & Leftist Properties, Meld)"
+        ],
+        accent: "from-amber-500 to-orange-500"
+      }
+    ];
+
+    // =========================================================================
+    // QUESTION BANK ACROSS MODULES 01–05 (MCQs & DESCRIPTIVE QUESTIONS)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // -------------------- MODULE 01: MCQs --------------------
+      {
+        id: "M1-MCQ-1",
+        module: "M1",
+        type: "MCQ",
+        difficulty: "Easy",
+        bloom: "Remember",
+        prompt: "Which of the following is classified as a non-primitive linear data structure?",
+        options: {
+          a: "Array",
+          b: "Integer",
+          c: "Character",
+          d: "Boolean"
+        },
+        answer: "a",
+        explanation: "Integer, character, and boolean are primitive data types, whereas an array is a non-primitive linear data structure storing contiguous elements."
+      },
+      {
+        id: "M1-MCQ-2",
+        module: "M1",
+        type: "MCQ",
+        difficulty: "Easy",
+        bloom: "Understand",
+        prompt: "What does malloc(n * sizeof(int)) do in C dynamic memory allocation?",
+        options: {
+          a: "Allocates memory for n integers and initializes all bytes to zero",
+          b: "Allocates uninitialized memory for n integers and returns a void pointer",
+          c: "Resizes an existing array to hold n integers",
+          d: "Frees n integer blocks from the heap"
+        },
+        answer: "b",
+        explanation: "malloc allocates a requested byte block on the heap without initializing its contents (unlike calloc, which zero-initializes)."
+      },
+      {
+        id: "M1-MCQ-3",
+        module: "M1",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Apply",
+        prompt: "A sparse matrix of size 6 × 5 has 4 non-zero elements. How many rows are in its standard 3-tuple (row, col, value) representation including the header row?",
+        options: {
+          a: "4 rows",
+          b: "5 rows",
+          c: "30 rows",
+          d: "10 rows"
+        },
+        answer: "b",
+        explanation: "Row 0 stores total rows, total columns, and count of non-zero elements (6, 5, 4), followed by 4 non-zero entry rows—totaling 5 rows."
+      },
+      {
+        id: "M1-MCQ-4",
+        module: "M1",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "How does a C union differ from a C structure in memory allocation?",
+        options: {
+          a: "A union allocates separate memory for every member",
+          b: "All members of a union share the same starting memory address equal to the largest member's size",
+          c: "A union cannot contain array or pointer members",
+          d: "A union automatically sorts its fields by alignment"
+        },
+        answer: "b",
+        explanation: "A union overlays all its members in a shared memory region sized for its largest member, so only one member holds a valid value at a time."
+      },
+      {
+        id: "M1-MCQ-5",
+        module: "M1",
+        type: "MCQ",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "When computing the transpose of a sparse matrix stored in 3-tuple form with t non-zero terms across n columns, what is the time complexity of the fast transpose algorithm?",
+        options: {
+          a: "O(t²)",
+          b: "O(n + t)",
+          c: "O(n × t)",
+          d: "O(n² + t²)"
+        },
+        answer: "b",
+        explanation: "Fast transpose counts terms per column and computes starting positions in O(n + t), then places each non-zero element directly in O(t), yielding O(n + t)."
+      },
+      {
+        id: "M1-MCQ-6",
+        module: "M1",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Apply",
+        prompt: "When doubling the capacity of a dynamically allocated array of size k using realloc, what happens if contiguous space at the current address is unavailable?",
+        options: {
+          a: "The program crashes immediately with a segmentation fault",
+          b: "realloc allocates a new block, copies existing elements, and frees the old block",
+          c: "realloc truncates the array to fit available space",
+          d: "realloc returns NULL without modifying anything"
+        },
+        answer: "b",
+        explanation: "If the current block cannot expand in place, realloc finds a new block, copies the existing data, frees the old block, and returns the new pointer."
+      },
+      {
+        id: "M1-MCQ-7",
+        module: "M1",
+        type: "MCQ",
+        difficulty: "Easy",
+        bloom: "Remember",
+        prompt: "In polynomial representation using an array of (coefficient, exponent) terms, why are terms typically ordered by decreasing exponent?",
+        options: {
+          a: "To reduce pointer dereferencing in linked lists",
+          b: "To simplify polynomial addition, multiplication, and merge-like traversal",
+          c: "Because C arrays cannot store negative coefficients",
+          d: "To eliminate the need for exponent fields"
+        },
+        answer: "b",
+        explanation: "Ordering terms in descending exponent order allows clean two-pointer traversal during polynomial addition and multiplication."
+      },
+      {
+        id: "M1-MCQ-8",
+        module: "M1",
+        type: "MCQ",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "What bug occurs when a pointer is freed with free(ptr) and later dereferenced without setting ptr = NULL?",
+        options: {
+          a: "Memory leak",
+          b: "Dangling pointer access / undefined behavior",
+          c: "Stack overflow",
+          d: "Integer underflow"
+        },
+        answer: "b",
+        explanation: "After free(ptr), ptr still holds the old heap address and becomes a dangling pointer; dereferencing it causes undefined behavior."
+      },
+
+      // -------------------- MODULE 01: DESCRIPTIVE --------------------
+      {
+        id: "M1-DESC-1",
+        module: "M1",
+        type: "DESC",
+        difficulty: "Easy",
+        bloom: "Remember",
+        prompt: "Differentiate between primitive and non-primitive data structures, and explain linear versus non-linear non-primitive structures with examples.",
+        keywords: ["primitive", "non-primitive", "linear", "non-linear", "array", "tree", "graph"],
+        modelAnswer: "Primitive data structures are basic built-in types (int, float, char, pointer) directly manipulated by machine instructions. Non-primitive data structures are built from primitives to organize complex data. Linear structures (arrays, stacks, queues, lists) arrange elements sequentially, whereas non-linear structures (trees, graphs) represent hierarchical or network relationships."
+      },
+      {
+        id: "M1-DESC-2",
+        module: "M1",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "Compare malloc(), calloc(), realloc(), and free() in C dynamic memory management. Mention a key safety practice when freeing memory.",
+        keywords: ["malloc", "calloc", "realloc", "free", "zero", "null", "heap"],
+        modelAnswer: "malloc(size) allocates uninitialized bytes on the heap; calloc(n, size) allocates n * size bytes and initializes all bits to zero; realloc(ptr, new_size) resizes an existing allocation; free(ptr) releases heap memory back to the system. Always check for NULL on allocation and set the pointer to NULL after free() to prevent dangling pointers."
+      },
+      {
+        id: "M1-DESC-3",
+        module: "M1",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Apply",
+        prompt: "Represent a sparse matrix of dimensions 4 × 5 with non-zero values 9 at (0,2), 4 at (1,4), and 7 at (3,1) in 3-tuple form, and write out its transposed 3-tuple table.",
+        keywords: ["4", "5", "3", "0, 2", "1, 4", "3, 1", "transpose", "row", "column"],
+        modelAnswer: "Original 3-tuple header is (4, 5, 3) followed by entries: (0, 2, 9), (1, 4, 4), (3, 1, 7). Transposing swaps row and column indices (dimensions become 5 × 4 with 3 non-zero entries): header (5, 4, 3), entries sorted by new row (old column): (1, 3, 7), (2, 0, 9), (4, 1, 4)."
+      },
+      {
+        id: "M1-DESC-4",
+        module: "M1",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "Explain how two polynomials are represented as arrays of (coeff, expon) pairs and outline the algorithm to add two polynomials.",
+        keywords: ["coefficient", "exponent", "compare", "sum", "attach", "polynomial"],
+        modelAnswer: "Each polynomial is stored as an ordered array of structures containing coeff and expon (typically in descending order of expon). To add A and B, compare exponents at current indices i and j: if expon(A[i]) > expon(B[j]), attach A[i] and increment i; if expon(A[i]) < expon(B[j]), attach B[j] and increment j; if equal, sum coefficients (attaching if non-zero) and increment both. Append remaining terms."
+      },
+      {
+        id: "M1-DESC-5",
+        module: "M1",
+        type: "DESC",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "Explain why simple transpose of a 3-tuple sparse matrix takes O(columns × terms) time and how fast transpose achieves O(columns + terms) time.",
+        keywords: ["simple transpose", "fast transpose", "row_terms", "starting_pos", "o(n + t)", "o(n*t)"],
+        modelAnswer: "Simple transpose scans all t terms for each column index (0 to cols-1), taking O(cols × t) time. Fast transpose computes the frequency of each column in one pass (O(t)), computes starting indices using cumulative sums (O(cols)), and places each term directly into its target row in a single pass (O(t)), achieving O(cols + t) time at the cost of two auxiliary arrays."
+      },
+
+      // -------------------- MODULE 02: MCQs --------------------
+      {
+        id: "M2-MCQ-1",
+        module: "M2",
+        type: "MCQ",
+        difficulty: "Easy",
+        bloom: "Remember",
+        prompt: "Which principle describes a standard stack data structure?",
+        options: {
+          a: "First-In, First-Out (FIFO)",
+          b: "Last-In, First-Out (LIFO)",
+          c: "Smallest-Key-First",
+          d: "Round-Robin"
+        },
+        answer: "b",
+        explanation: "A stack is Last-In, First-Out (LIFO): the most recently pushed element is the first element popped."
+      },
+      {
+        id: "M2-MCQ-2",
+        module: "M2",
+        type: "MCQ",
+        difficulty: "Apply",
+        bloom: "Apply",
+        prompt: "What is the postfix equivalent of the infix expression (A + B) * C - D?",
+        options: {
+          a: "AB+C*D-",
+          b: "ABCD+* -",
+          c: "AB+CD*-",
+          d: "+AB*CD-"
+        },
+        answer: "a",
+        explanation: "(A + B) becomes AB+, multiplied by C gives AB+C*, and subtracting D yields AB+C*D-."
+      },
+      {
+        id: "M2-MCQ-3",
+        module: "M2",
+        type: "MCQ",
+        difficulty: "Apply",
+        bloom: "Apply",
+        prompt: "What is the value of the postfix expression 6 2 3 + - 3 8 2 / + * ?",
+        options: {
+          a: "35",
+          b: "7",
+          c: "49",
+          d: "15"
+        },
+        answer: "b",
+        explanation: "2+3=5; 6-5=1; 8/2=4; 3+4=7; 1*7=7."
+      },
+      {
+        id: "M2-MCQ-4",
+        module: "M2",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "In a linear array-based queue of capacity MAX_SIZE initialized with front = -1 and rear = -1, when is the queue considered full?",
+        options: {
+          a: "front == rear",
+          b: "rear == MAX_SIZE - 1",
+          c: "front == 0",
+          d: "rear == -1"
+        },
+        answer: "b",
+        explanation: "In a non-circular linear array queue, rear advances up to MAX_SIZE - 1 when elements are enqueued, making rear == MAX_SIZE - 1 the full condition (even if front > 0)."
+      },
+      {
+        id: "M2-MCQ-5",
+        module: "M2",
+        type: "MCQ",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "Why can a simple linear array queue suffer from wasted space even when several elements have been dequeued?",
+        options: {
+          a: "Because dequeue deletes elements from the rear instead of the front",
+          b: "Because front moves forward while rear hits MAX_SIZE - 1, leaving freed front slots unreachable without shifting",
+          c: "Because array indices cannot be incremented in C",
+          d: "Because linear queues require two stacks"
+        },
+        answer: "b",
+        explanation: "Dequeuing increments front, freeing early slots, but rear cannot wrap around in a linear queue; once rear reaches MAX_SIZE - 1, insertions fail unless shifted or using a circular queue."
+      },
+      {
+        id: "M2-MCQ-6",
+        module: "M2",
+        type: "MCQ",
+        difficulty: "Easy",
+        bloom: "Remember",
+        prompt: "Which operation inspects the top element of a stack without removing it?",
+        options: {
+          a: "push",
+          b: "pop",
+          c: "peek (or top)",
+          d: "enqueue"
+        },
+        answer: "c",
+        explanation: "peek (or top) returns the top element while keeping the stack unchanged."
+      },
+      {
+        id: "M2-MCQ-7",
+        module: "M2",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "During infix-to-postfix conversion using a stack, why are parentheses '(' and ')' used?",
+        options: {
+          a: "To store operand values temporarily",
+          b: "To override default operator precedence and group sub-expressions",
+          c: "To convert numbers from decimal to binary",
+          d: "To reverse the output string"
+        },
+        answer: "b",
+        explanation: "Parentheses explicitly group sub-expressions so higher-priority operations inside '(' ... ')' are emitted before lower-precedence outer operators."
+      },
+      {
+        id: "M2-MCQ-8",
+        module: "M2",
+        type: "MCQ",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "When evaluating a binary postfix expression with a stack, why does operand order matter for subtraction '-' and division '/'?",
+        options: {
+          a: "The first popped item is the left operand and the second is the right operand",
+          b: "The second popped item is the left operand (op1) and the first popped item is the right operand (op2): op1 - op2",
+          c: "Division is commutative in postfix notation",
+          d: "Operands are pushed in reverse order of appearance"
+        },
+        answer: "b",
+        explanation: "For A B -, A is pushed first and B second; popping gives B first (right operand) and A second (left operand), so we compute A - B."
+      },
+
+      // -------------------- MODULE 02: DESCRIPTIVE --------------------
+      {
+        id: "M2-DESC-1",
+        module: "M2",
+        type: "DESC",
+        difficulty: "Easy",
+        bloom: "Remember",
+        prompt: "Define a stack and explain push, pop, isEmpty, and isFull operations along with stack overflow and underflow conditions.",
+        keywords: ["lifo", "push", "pop", "overflow", "underflow", "top"],
+        modelAnswer: "A stack is a linear LIFO data structure where insertions and deletions occur at one end called top. push inserts an element on top (causing stack overflow if full); pop removes and returns the top element (causing stack underflow if empty); isEmpty and isFull check boundary states."
+      },
+      {
+        id: "M2-DESC-2",
+        module: "M2",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Apply",
+        prompt: "Trace the infix-to-postfix conversion algorithm step by step for the expression A + B * (C - D) / E.",
+        keywords: ["postfix", "stack", "precedence", "abcd-*e/+", "parentheses"],
+        modelAnswer: "Scan left to right: A -> output A; + -> push '+'; B -> output B; * -> push '*'; ( -> push '('; C -> output C; - -> push '-'; D -> output D; ) -> pop until '(' (outputs '-'); / has higher precedence than '+', push '/'; E -> output E; end -> pop remaining '/', '*', '+' to output: ABCD-*E/+."
+      },
+      {
+        id: "M2-DESC-3",
+        module: "M2",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "Explain how a dynamic array stack grows when capacity is reached, and state the time complexity of push and pop.",
+        keywords: ["dynamic", "realloc", "capacity", "o(1)", "amortized"],
+        modelAnswer: "A dynamic array stack tracks top and capacity. When top == capacity - 1 during push, capacity is doubled (e.g., via realloc) and elements remain accessible. Standard pop is O(1); push is O(1) amortized across doubling steps."
+      },
+      {
+        id: "M2-DESC-4",
+        module: "M2",
+        type: "DESC",
+        difficulty: "Easy",
+        bloom: "Understand",
+        prompt: "Define a queue (FIFO) and explain enqueue, dequeue, front, and rear operations in an array representation.",
+        keywords: ["fifo", "enqueue", "dequeue", "front", "rear", "array"],
+        modelAnswer: "A queue is a FIFO data structure where elements are inserted at the rear (enqueue) and removed from the front (dequeue). In an array representation, front and rear indices track the active range of elements."
+      },
+      {
+        id: "M2-DESC-5",
+        module: "M2",
+        type: "DESC",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "Trace postfix evaluation on 5 3 + 2 * 4 - and explain why postfix notation avoids parentheses in expression evaluation.",
+        keywords: ["postfix", "stack", "24", "precedence", "parentheses"],
+        modelAnswer: "Push 5, push 3; '+' pops 3 and 5, pushes 8; push 2; '*' pops 2 and 8, pushes 16; push 4; '-' pops 4 and 16, pushes 12 (Wait: 5+3=8, *2=16, -4=12). Postfix eliminates parentheses because operator order is unambiguously encoded by position and stack evaluation."
+      },
+
+      // -------------------- MODULE 03: MCQs --------------------
+      {
+        id: "M3-MCQ-1",
+        module: "M3",
+        type: "MCQ",
+        difficulty: "Easy",
+        bloom: "Apply",
+        prompt: "In a circular queue of capacity MAX_SIZE = 8, if rear is at index 7, what is the next index using modulo arithmetic?",
+        options: {
+          a: "8",
+          b: "0",
+          c: "7",
+          d: "-1"
+        },
+        answer: "b",
+        explanation: "(rear + 1) % MAX_SIZE = (7 + 1) % 8 = 8 % 8 = 0, wrapping cleanly back to index 0."
+      },
+      {
+        id: "M3-MCQ-2",
+        module: "M3",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "In a singly linked list where a node has data and next pointer, what is the time complexity of inserting a new node at the head if head pointer is known?",
+        options: {
+          a: "O(1)",
+          b: "O(log n)",
+          c: "O(n)",
+          d: "O(n log n)"
+        },
+        answer: "a",
+        explanation: "Pointing newNode->next = head and updating head = newNode takes constant O(1) time without traversing the list."
+      },
+      {
+        id: "M3-MCQ-3",
+        module: "M3",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "What advantage does a doubly linked list provide over a singly linked list?",
+        options: {
+          a: "Zero pointer overhead per node",
+          b: "Bidirectional traversal and O(1) deletion of a given node when its pointer is known",
+          c: "Contiguous cache-friendly memory layout",
+          d: "Eliminates the need for head pointers"
+        },
+        answer: "b",
+        explanation: "Each node in a doubly linked list stores both prev and next pointers, allowing backward traversal and direct predecessor access during deletion."
+      },
+      {
+        id: "M3-MCQ-4",
+        module: "M3",
+        type: "MCQ",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "When implementing two stacks in a single array of size N so neither overflows until their combined size reaches N, how should their tops grow?",
+        options: {
+          a: "Both grow from index 0 toward N-1",
+          b: "Stack 1 grows from index 0 upward (top1++) and Stack 2 grows from index N-1 downward (top2--)",
+          c: "Both grow from index N/2 toward the ends",
+          d: "Stack 1 uses even indices and Stack 2 uses odd indices"
+        },
+        answer: "b",
+        explanation: "Growing from opposite ends (0 upward and N-1 downward) allows dynamic sharing of the entire array until top1 + 1 == top2."
+      },
+      {
+        id: "M3-MCQ-5",
+        module: "M3",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Apply",
+        prompt: "In a linked representation of a sparse matrix, what typically links non-zero nodes along each row and column?",
+        options: {
+          a: "A binary search tree",
+          b: "Right (next-in-row) and down (next-in-column) pointers with header nodes",
+          c: "A single linear hash table",
+          d: "A min-heap array"
+        },
+        answer: "b",
+        explanation: "Orthogonal/linked sparse matrix representations use row and column header nodes and link non-zero entries along row and column chains."
+      },
+      {
+        id: "M3-MCQ-6",
+        module: "M3",
+        type: "MCQ",
+        difficulty: "Easy",
+        bloom: "Remember",
+        prompt: "In a linked stack implementation, where are push and pop performed for O(1) worst-case time?",
+        options: {
+          a: "At the tail of the linked list",
+          b: "At the head (front) of the linked list",
+          c: "In the middle of the linked list",
+          d: "At a sorted position"
+        },
+        answer: "b",
+        explanation: "Performing push and pop at the head of a singly linked list runs in O(1) time without scanning to the end."
+      },
+      {
+        id: "M3-MCQ-7",
+        module: "M3",
+        type: "MCQ",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "In a circular queue where full is distinguished from empty by leaving one slot vacant, when is the queue full?",
+        options: {
+          a: "front == rear",
+          b: "(rear + 1) % capacity == front",
+          c: "rear == capacity - 1",
+          d: "front == 0"
+        },
+        answer: "b",
+        explanation: "When (rear + 1) % capacity == front, advancing rear would collide with front, indicating the circular queue is full."
+      },
+      {
+        id: "M3-MCQ-8",
+        module: "M3",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "What happens if you forget to update the prev pointer of the next node when inserting a node into a doubly linked list?",
+        options: {
+          a: "Forward traversal fails completely",
+          b: "Backward traversal or subsequent deletion may corrupt links or cause undefined behavior",
+          c: "The compiler rejects the program with a syntax error",
+          d: "Memory is automatically freed"
+        },
+        answer: "b",
+        explanation: "Inconsistent prev and next pointers break bidirectional invariants, risking broken backward links or invalid pointer dereferences."
+      },
+
+      // -------------------- MODULE 03: DESCRIPTIVE --------------------
+      {
+        id: "M3-DESC-1",
+        module: "M3",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "Explain how a circular queue works and how dynamic resizing (doubling) is performed when a circular queue becomes full.",
+        keywords: ["circular", "modulo", "front", "rear", "double", "linearize"],
+        modelAnswer: "A circular queue wraps indices using (index + 1) % capacity to reuse freed slots. When full, a new array of double capacity is allocated and elements starting from front are copied in logical order (0, 1, ...) so the sequence is unrolled cleanly before updating front and rear."
+      },
+      {
+        id: "M3-DESC-2",
+        module: "M3",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Apply",
+        prompt: "Write the steps to insert a new node at the beginning and delete a node with a given key in a singly linked list.",
+        keywords: ["head", "next", "temp", "prev", "free", "null"],
+        modelAnswer: "Insert at head: allocate newNode, set newNode->data = val, set newNode->next = head, update head = newNode. Delete key: if list is empty return; if head->data == key, temp = head, head = head->next, free(temp); else traverse with prev and curr until curr->data == key, set prev->next = curr->next, free(curr)."
+      },
+      {
+        id: "M3-DESC-3",
+        module: "M3",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "Explain how a linked stack and a linked queue are implemented using singly linked lists, noting which pointers are maintained.",
+        keywords: ["head", "front", "rear", "o(1)", "enqueue", "dequeue"],
+        modelAnswer: "A linked stack maintains a top (head) pointer; push inserts at head and pop removes from head in O(1). A linked queue maintains both front and rear pointers: enqueue inserts at rear (and updates front if empty), while dequeue removes from front (and sets rear to NULL if list becomes empty)."
+      },
+      {
+        id: "M3-DESC-4",
+        module: "M3",
+        type: "DESC",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "Compare singly linked lists and doubly linked lists in terms of memory per node, insertion/deletion flexibility, and traversal direction.",
+        keywords: ["prev", "next", "doubly", "singly", "bidirectional", "memory"],
+        modelAnswer: "Singly linked list nodes store data and one next pointer (forward-only traversal; deleting a node requires locating its predecessor). Doubly linked list nodes store data, next, and prev pointers (extra pointer memory, but supports forward/backward traversal and O(1) unlinking given the node pointer)."
+      },
+      {
+        id: "M3-DESC-5",
+        module: "M3",
+        type: "DESC",
+        difficulty: "Hard",
+        bloom: "Understand",
+        prompt: "Describe the linked representation of a sparse matrix and explain how multiple stacks/queues can share a single array.",
+        keywords: ["sparse", "row", "column", "header", "multiple stacks", "boundary"],
+        modelAnswer: "Linked sparse matrix representation uses head nodes for rows/columns and entry nodes containing (row, col, value) linked along row and column lists, avoiding full zero allocation. Multiple stacks/queues in one array divide or dynamically shift boundaries (e.g., two stacks growing inward from 0 and N-1, or k segments with boundary indices)."
+      },
+
+      // -------------------- MODULE 04: MCQs --------------------
+      {
+        id: "M4-MCQ-1",
+        module: "M4",
+        type: "MCQ",
+        difficulty: "Easy",
+        bloom: "Remember",
+        prompt: "What is the maximum number of nodes in a binary tree of height h (where a single root node has height 1)?",
+        options: {
+          a: "2h",
+          b: "2^h - 1",
+          c: "h²",
+          d: "2^(h-1)"
+        },
+        answer: "b",
+        explanation: "A binary tree with height h (root at level 1) has at most 1 + 2 + 4 + ... + 2^(h-1) = 2^h - 1 nodes."
+      },
+      {
+        id: "M4-MCQ-2",
+        module: "M4",
+        type: "MCQ",
+        difficulty: "Apply",
+        bloom: "Apply",
+        prompt: "Given a binary tree where root A has left child B and right child C, and B has left child D and right child E, what is its inorder traversal?",
+        options: {
+          a: "A B D E C",
+          b: "D B E A C",
+          c: "D E B C A",
+          d: "B D E A C"
+        },
+        answer: "b",
+        explanation: "Inorder visits Left -> Root -> Right: for subtree B, D -> B -> E; then root A; then right child C -> D B E A C."
+      },
+      {
+        id: "M4-MCQ-3",
+        module: "M4",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "What is the primary purpose of a threaded binary tree?",
+        options: {
+          a: "To execute tree traversals in parallel CPU threads",
+          b: "To replace NULL child pointers with threads to inorder predecessor/successor for non-recursive traversal without an explicit stack",
+          c: "To balance a binary search tree automatically",
+          d: "To store duplicate keys in a sorted array"
+        },
+        answer: "b",
+        explanation: "Threaded binary trees utilize otherwise NULL left/right pointers to point to inorder predecessors/successors, enabling stackless traversal."
+      },
+      {
+        id: "M4-MCQ-4",
+        module: "M4",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "In a Binary Search Tree (BST), what does an inorder traversal always produce?",
+        options: {
+          a: "Keys in descending order",
+          b: "Keys in non-decreasing (sorted) order",
+          c: "Level-order sequence of nodes",
+          d: "Postfix expression"
+        },
+        answer: "b",
+        explanation: "Because every node's left subtree has smaller keys and right subtree has larger/equal keys, Left-Root-Right visits keys in sorted order."
+      },
+      {
+        id: "M4-MCQ-5",
+        module: "M4",
+        type: "MCQ",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "How many distinct binary trees can be formed with n = 3 unlabeled nodes (Catalan number C_3)?",
+        options: {
+          a: "3",
+          b: "5",
+          c: "6",
+          d: "8"
+        },
+        answer: "b",
+        explanation: "The nth Catalan number is C_n = (1/(n+1)) * (2n choose n). For n = 3: (1/4) * (6 choose 3) = 20 / 4 = 5 distinct binary trees."
+      },
+      {
+        id: "M4-MCQ-6",
+        module: "M4",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Apply",
+        prompt: "In an array representation of a binary tree rooted at index 1, what are the indices of the left and right children of node at index i?",
+        options: {
+          a: "i - 1 and i + 1",
+          b: "2i and 2i + 1",
+          c: "i / 2 and 2i",
+          d: "2i - 1 and 2i"
+        },
+        answer: "b",
+        explanation: "When the root is at index 1, the left child of index i is at 2i and the right child is at 2i + 1 (parent is at floor(i/2))."
+      },
+      {
+        id: "M4-MCQ-7",
+        module: "M4",
+        type: "MCQ",
+        difficulty: "Easy",
+        bloom: "Remember",
+        prompt: "Which traversal visits nodes in Left -> Right -> Root order?",
+        options: {
+          a: "Preorder",
+          b: "Inorder",
+          c: "Postorder",
+          d: "Level-order"
+        },
+        answer: "c",
+        explanation: "Postorder traverses the left subtree, then the right subtree, and finally visits the root node."
+      },
+      {
+        id: "M4-MCQ-8",
+        module: "M4",
+        type: "MCQ",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "When deleting a node with TWO children from a Binary Search Tree, which replacement preserves the BST property?",
+        options: {
+          a: "Any leaf node in the tree",
+          b: "The inorder successor (smallest in right subtree) or inorder predecessor (largest in left subtree)",
+          c: "The root of the entire BST",
+          d: "The parent of the deleted node"
+        },
+        answer: "b",
+        explanation: "Replacing with the inorder successor (or predecessor) keeps all keys in the left subtree smaller and right subtree larger, then that successor/predecessor (which has at most one child) is deleted."
+      },
+
+      // -------------------- MODULE 04: DESCRIPTIVE --------------------
+      {
+        id: "M4-DESC-1",
+        module: "M4",
+        type: "DESC",
+        difficulty: "Easy",
+        bloom: "Remember",
+        prompt: "Define tree terminology (root, parent, child, leaf/external node, internal node, depth, height, degree) and state key properties of a binary tree.",
+        keywords: ["root", "leaf", "height", "depth", "binary tree", "2^h", "n-1"],
+        modelAnswer: "Root is the top node; parent/child denote direct hierarchical links; leaf nodes have degree 0; internal nodes have at least one child; depth is distance from root; height is longest path to a leaf. A binary tree has at most two children per node, at most 2^(l-1) nodes at level l, and at most 2^h - 1 nodes for height h."
+      },
+      {
+        id: "M4-DESC-2",
+        module: "M4",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Apply",
+        prompt: "Write the recursive algorithms/steps for Preorder, Inorder, and Postorder traversals and trace them on a tree with root 10, left child 5, right child 15.",
+        keywords: ["preorder", "inorder", "postorder", "10 5 15", "5 10 15", "5 15 10"],
+        modelAnswer: "Preorder (Node, Left, Right): 10, 5, 15. Inorder (Left, Node, Right): 5, 10, 15. Postorder (Left, Right, Node): 5, 15, 10."
+      },
+      {
+        id: "M4-DESC-3",
+        module: "M4",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "Explain right-threaded and full-threaded binary trees and how boolean thread flags distinguish real child links from threads.",
+        keywords: ["threaded", "inorder", "successor", "predecessor", "flag", "null"],
+        modelAnswer: "In a right-threaded binary tree, a NULL right child pointer is replaced by a thread pointing to the node's inorder successor. Full-threaded trees also thread NULL left pointers to the inorder predecessor. Boolean tags (e.g., rthread/lthread) distinguish actual child pointers from threads."
+      },
+      {
+        id: "M4-DESC-4",
+        module: "M4",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Apply",
+        prompt: "Explain searching, insertion, and the three cases of deletion in a Binary Search Tree (BST).",
+        keywords: ["bst", "search", "insert", "delete", "leaf", "one child", "two children", "successor"],
+        modelAnswer: "Search compares key with current node to branch left (<) or right (>). Insertion walks down to a NULL spot and attaches the new node. Deletion handles: (1) leaf node -> remove directly; (2) one child -> link parent to that child; (3) two children -> copy inorder successor/predecessor value and delete that successor/predecessor."
+      },
+      {
+        id: "M4-DESC-5",
+        module: "M4",
+        type: "DESC",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "State the formula for counting distinct binary trees with n nodes (Catalan numbers) and explain why a skewed BST degrades search time to O(n).",
+        keywords: ["catalan", "binary trees", "skewed", "o(n)", "o(log n)", "height"],
+        modelAnswer: "The number of distinct binary trees with n nodes is the Catalan number C_n = (1/(n+1)) * C(2n, n). Inserting keys in already-sorted order creates a skewed BST of height n (essentially a linked list), degrading search/insert/delete from O(log n) to O(n)."
+      },
+
+      // -------------------- MODULE 05: MCQs --------------------
+      {
+        id: "M5-MCQ-1",
+        module: "M5",
+        type: "MCQ",
+        difficulty: "Easy",
+        bloom: "Remember",
+        prompt: "In an undirected graph G = (V, E) with |V| = n vertices, what is the maximum number of simple edges (no self-loops or parallel edges)?",
+        options: {
+          a: "n",
+          b: "n(n - 1) / 2",
+          c: "n(n - 1)",
+          d: "2^n"
+        },
+        answer: "b",
+        explanation: "Each of the n vertices can connect to n - 1 other vertices, and dividing by 2 avoids double-counting undirected pairs: n(n - 1)/2."
+      },
+      {
+        id: "M5-MCQ-2",
+        module: "M5",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "Which graph traversal algorithm uses a queue and explores vertices level by level, finding shortest paths in unweighted graphs?",
+        options: {
+          a: "Depth-First Search (DFS)",
+          b: "Breadth-First Search (BFS)",
+          c: "Postorder Traversal",
+          d: "Inorder Traversal"
+        },
+        answer: "b",
+        explanation: "Breadth-First Search (BFS) uses a FIFO queue to visit all neighbors at distance d before moving to distance d + 1."
+      },
+      {
+        id: "M5-MCQ-3",
+        module: "M5",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "How does dynamic hashing (such as extendible or linear hashing) handle a growing dataset compared to static hashing?",
+        options: {
+          a: "It fixes the table size at compile time and rejects new keys",
+          b: "It splits buckets and expands address space gradually or via a directory without full-table static limits",
+          c: "It replaces hash functions with linear search",
+          d: "It deletes old records automatically when full"
+        },
+        answer: "b",
+        explanation: "Dynamic hashing adapts bucket counts dynamically through bucket splits and address/directory growth as records are inserted."
+      },
+      {
+        id: "M5-MCQ-4",
+        module: "M5",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "What is the leftist property of a leftist tree (using null path length NPL, where NPL(NULL) = -1)?",
+        options: {
+          a: "Every node must have two children",
+          b: "For every node, NPL(left child) >= NPL(right child)",
+          c: "The tree must be a complete binary tree at every level",
+          d: "Leaf nodes must all be at the same depth"
+        },
+        answer: "b",
+        explanation: "A leftist tree satisfies the leftist property: for every node, the null path length (shortest path to a descendant with < 2 children) of its left child is >= that of its right child."
+      },
+      {
+        id: "M5-MCQ-5",
+        module: "M5",
+        type: "MCQ",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "What is the worst-case time complexity of merging (melding) two leftist trees of sizes n and m?",
+        options: {
+          a: "O(n + m)",
+          b: "O(log n + log m)",
+          c: "O(1)",
+          d: "O(n * m)"
+        },
+        answer: "b",
+        explanation: "Because the right spine of a leftist tree of size k has length at most floor(log2(k + 1)), merging along right spines takes O(log n + log m) time."
+      },
+      {
+        id: "M5-MCQ-6",
+        module: "M5",
+        type: "MCQ",
+        difficulty: "Medium",
+        bloom: "Apply",
+        prompt: "Using hash function h(k) = k mod 7, which bucket index does key 24 map to?",
+        options: {
+          a: "1",
+          b: "3",
+          c: "4",
+          d: "6"
+        },
+        answer: "b",
+        explanation: "24 mod 7 = 3 (since 7 × 3 = 21 and 24 - 21 = 3)."
+      },
+      {
+        id: "M5-MCQ-7",
+        module: "M5",
+        type: "MCQ",
+        difficulty: "Easy",
+        bloom: "Remember",
+        prompt: "What does a Double-Ended Priority Queue (DEPQ) support efficiently?",
+        options: {
+          a: "Accessing and deleting both the minimum and maximum priority elements",
+          b: "LIFO access only",
+          c: "Graph shortest paths only",
+          d: "String pattern matching"
+        },
+        answer: "a",
+        explanation: "A Double-Ended Priority Queue (DEPQ) supports operations on both the min and max elements (such as find-min, find-max, delete-min, delete-max)."
+      },
+      {
+        id: "M5-MCQ-8",
+        module: "M5",
+        type: "MCQ",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "Why does linear probing suffer from primary clustering?",
+        options: {
+          a: "Because keys are stored in linked lists",
+          b: "Because consecutive occupied slots merge into long blocks, increasing probe sequences for keys hashing into the cluster",
+          c: "Because modulo division cannot be used with prime table sizes",
+          d: "Because deleted slots are never reused"
+        },
+        answer: "b",
+        explanation: "Linear probing checks sequential slots (+1, +2, ...), causing contiguous occupied runs (primary clusters) to grow and slow down future insertions and searches."
+      },
+
+      // -------------------- MODULE 05: DESCRIPTIVE --------------------
+      {
+        id: "M5-DESC-1",
+        module: "M5",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "Explain the Graph ADT and compare BFS and DFS in terms of data structures used, traversal behavior, and O(V + E) time complexity.",
+        keywords: ["bfs", "dfs", "queue", "stack", "o(v + e)", "graph"],
+        modelAnswer: "Graph ADT defines vertices, edges, and operations (insert/delete vertex or edge, neighbors, traversals). BFS uses a queue to explore level by level (shortest unweighted paths), while DFS uses a stack or recursion to go deep along a branch before backtracking. Both run in O(V + E) with an adjacency list."
+      },
+      {
+        id: "M5-DESC-2",
+        module: "M5",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "Differentiate between static hashing and dynamic hashing, and briefly explain extendible hashing and linear hashing.",
+        keywords: ["static hashing", "dynamic hashing", "extendible", "linear hashing", "bucket", "directory"],
+        modelAnswer: "Static hashing uses a fixed number of buckets; dynamic hashing grows/shrinks buckets dynamically as keys change. Extendible hashing uses a directory indexed by global depth bits and splits overflowing buckets (doubling directory when local depth equals global depth). Linear hashing splits buckets in a deterministic round-robin order using a split pointer without needing a directory."
+      },
+      {
+        id: "M5-DESC-3",
+        module: "M5",
+        type: "DESC",
+        difficulty: "Medium",
+        bloom: "Understand",
+        prompt: "Explain single-ended (min/max) and double-ended priority queues (DEPQ) and their common operations.",
+        keywords: ["priority queue", "min", "max", "depq", "insert", "delete"],
+        modelAnswer: "A single-ended priority queue extracts either the minimum (min-PQ) or maximum (max-PQ) priority element. A double-ended priority queue (DEPQ) supports inserting elements and accessing/removing both the minimum and maximum elements efficiently (e.g., via min-max heap or paired heaps)."
+      },
+      {
+        id: "M5-DESC-4",
+        module: "M5",
+        type: "DESC",
+        difficulty: "Hard",
+        bloom: "Analyze",
+        prompt: "Define Null Path Length (NPL), state the leftist tree properties, and explain how two min-leftist trees are merged.",
+        keywords: ["npl", "leftist", "heap property", "meld", "merge", "o(log n)"],
+        modelAnswer: "NPL(x) is the length of the shortest path from node x to a node with fewer than two children (NPL(NULL) = -1; NPL(x) = 1 + min(NPL(left), NPL(right))). A min-leftist tree satisfies min-heap order and NPL(left) >= NPL(right). To meld two min-leftist trees, pick the smaller root, recursively meld its right child with the other tree, swap left/right children if NPL(left) < NPL(right), and update NPL in O(log n) time."
+      },
+      {
+        id: "M5-DESC-5",
+        module: "M5",
+        type: "DESC",
+        difficulty: "Hard",
+        bloom: "Apply",
+        prompt: "Given hash table size m = 7, h(k) = k mod 7, and keys 10, 17, 24, 3, show where each key lands using linear probing.",
+        keywords: ["10", "17", "24", "3", "index 3", "index 4", "index 5", "index 6", "linear probing"],
+        modelAnswer: "10 mod 7 = 3 -> index 3. 17 mod 7 = 3 (occupied) -> probe to index 4. 24 mod 7 = 3 (3, 4 occupied) -> probe to index 5. 3 mod 7 = 3 (3, 4, 5 occupied) -> probe to index 6. Final placements: [3: 10, 4: 17, 5: 24, 6: 3]."
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      THEME: "vtu_1bcs305_theme",
+      HISTORY: "vtu_1bcs305_exam_history"
+    };
+
+    const state = {
+      selectedModule: "ALL", // "M1".."M5" or "ALL"
+      timerSetting: 2700, // 0 = off, >0 = countdown seconds, -1 = stopwatch
+      difficultyFocus: "Balanced",
+      bloomFocus: "All",
+      questions: [], // 20 questions (first 10 MCQ, next 10 DESC)
+      currentIndex: 0,
+      responses: {}, // { [questionId]: answerValue }
+      descSelfRatings: {}, // { [questionId]: "full" | "partial" | "none" }
+      timerSeconds: 0,
+      timerPaused: false,
+      timerInterval: null,
+      elapsedSeconds: 0,
+      isLightTheme: false,
+      history: []
+    };
+
+    // =========================================================================
+    // DOM REFERENCES
+    // =========================================================================
+    const dashboardView = document.getElementById("dashboard-view");
+    const examView = document.getElementById("exam-view");
+    const resultsView = document.getElementById("results-view");
+
+    const homeBtn = document.getElementById("home-btn");
+    const themeToggleBtn = document.getElementById("theme-toggle-btn");
+    const headerTimerBox = document.getElementById("header-timer-box");
+    const headerTimerDisplay = document.getElementById("header-timer-display");
+    const timerModeBadge = document.getElementById("timer-mode-badge");
+    const headerPauseBtn = document.getElementById("header-pause-btn");
+
+    const timerDurationSelect = document.getElementById("timer-duration-select");
+    const difficultyFilterSelect = document.getElementById("difficulty-filter-select");
+    const bloomFilterSelect = document.getElementById("bloom-filter-select");
+    const moduleCardsGrid = document.getElementById("module-cards-grid");
+
+    // Exam View DOM
+    const examModuleBadge = document.getElementById("exam-module-badge");
+    const examSectionLabel = document.getElementById("exam-section-label");
+    const examTitle = document.getElementById("exam-title");
+    const answeredProgressText = document.getElementById("answered-progress-text");
+    const progressPercentText = document.getElementById("progress-percent-text");
+    const examProgressBar = document.getElementById("exam-progress-bar");
+    const mcqNavGrid = document.getElementById("mcq-nav-grid");
+    const descNavGrid = document.getElementById("desc-nav-grid");
+
+    const qNumberBadge = document.getElementById("q-number-badge");
+    const qTypeBadge = document.getElementById("q-type-badge");
+    const qModuleTag = document.getElementById("q-module-tag");
+    const qDifficultyBadge = document.getElementById("q-difficulty-badge");
+    const qBloomBadge = document.getElementById("q-bloom-badge");
+    const qPromptText = document.getElementById("q-prompt-text");
+    const qHintText = document.getElementById("q-hint-text");
+    const mcqOptionsContainer = document.getElementById("mcq-options-container");
+    const descInputContainer = document.getElementById("desc-input-container");
+    const descAnswerTextarea = document.getElementById("desc-answer-textarea");
+    const descWordCount = document.getElementById("desc-word-count");
+
+    const prevQBtn = document.getElementById("prev-q-btn");
+    const nextQBtn = document.getElementById("next-q-btn");
+    const clearQBtn = document.getElementById("clear-q-btn");
+    const reshuffleTestBtn = document.getElementById("reshuffle-test-btn");
+    const openSubmitModalBtn = document.getElementById("open-submit-modal-btn");
+
+    // Modal & Toast DOM
+    const submitModal = document.getElementById("submit-modal");
+    const submitModalSummary = document.getElementById("submit-modal-summary");
+    const submitModalWarning = document.getElementById("submit-modal-warning");
+    const cancelSubmitBtn = document.getElementById("cancel-submit-btn");
+    const confirmSubmitBtn = document.getElementById("confirm-submit-btn");
+    const toastBanner = document.getElementById("toast-banner");
+
+    // Results View DOM
+    const resModuleBadge = document.getElementById("res-module-badge");
+    const resPerformancePill = document.getElementById("res-performance-pill");
+    const resSummaryNote = document.getElementById("res-summary-note");
+    const resTotalScore = document.getElementById("res-total-score");
+    const resPercentage = document.getElementById("res-percentage");
+    const resMcqScore = document.getElementById("res-mcq-score");
+    const resMcqDetail = document.getElementById("res-mcq-detail");
+    const resDescScore = document.getElementById("res-desc-score");
+    const resDescDetail = document.getElementById("res-desc-detail");
+    const resTimeTaken = document.getElementById("res-time-taken");
+    const difficultyBreakdownList = document.getElementById("difficulty-breakdown-list");
+    const moduleBloomBreakdownList = document.getElementById("module-bloom-breakdown-list");
+    const resultsReviewList = document.getElementById("results-review-list");
+    const retakeFreshBtn = document.getElementById("retake-fresh-btn");
+    const backToModulesBtn = document.getElementById("back-to-modules-btn");
+
+    // =========================================================================
+    // UTILITY FUNCTIONS
+    // =========================================================================
+    function showToast(message) {
+      toastBanner.textContent = message;
+      toastBanner.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastBanner.classList.add("hidden");
+      }, 2800);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(totalSec) {
+      const safe = Math.max(0, Math.floor(totalSec));
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function getModuleLabel(modId) {
+      if (modId === "ALL") return "All Modules (01–05)";
+      const found = MODULES_META.find((m) => m.id === modId);
+      return found ? `${found.code}: ${found.title}` : modId;
+    }
+
+    function getDifficultyBadgeClasses(diff) {
+      if (diff === "Easy") return "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+      if (diff === "Medium") return "bg-amber-500/15 text-amber-300 border border-amber-500/30";
+      return "bg-rose-500/15 text-rose-300 border border-rose-500/30";
+    }
+
+    function isQuestionAttempted(q) {
+      const val = state.responses[q.id];
+      if (!val) return false;
+      return String(val).trim().length > 0;
+    }
+
+    // =========================================================================
+    // THEME HANDLING
+    // =========================================================================
+    function applyTheme(light) {
+      state.isLightTheme = light;
+      const body = document.body;
+      if (light) {
+        body.classList.remove("bg-slate-950", "text-slate-100");
+        body.classList.add("bg-slate-100", "text-slate-900");
+        themeToggleBtn.textContent = "Dark Mode";
+      } else {
+        body.classList.remove("bg-slate-100", "text-slate-900");
+        body.classList.add("bg-slate-950", "text-slate-100");
+        themeToggleBtn.textContent = "Light Mode";
+      }
+      try {
+        localStorage.setItem(STORAGE_KEYS.THEME, light ? "light" : "dark");
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // HISTORY PERSISTENCE
+    // =========================================================================
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+        state.history = raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        state.history = [];
+      }
+    }
+
+    function saveAttemptToHistory(summary) {
+      state.history.unshift(summary);
+      state.history = state.history.slice(0, 6);
+      try {
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
+      } catch (_) {}
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const historySection = document.getElementById("history-section");
+      const historyList = document.getElementById("history-list");
+      const attemptsStat = document.getElementById("attempts-count-stat");
+
+      attemptsStat.textContent = String(state.history.length);
+
+      if (!state.history.length) {
+        historySection.classList.add("hidden");
+        return;
+      }
+
+      historySection.classList.remove("hidden");
+      historyList.innerHTML = state.history
+        .map(
+          (item) => `
+          <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-indigo-300">${item.moduleShort}</span>
+              <span class="text-slate-400">${item.dateStr}</span>
+            </div>
+            <div class="text-base font-extrabold text-white">${item.score} / ${item.maxScore} (${item.pct}%)</div>
+            <div class="text-[11px] text-slate-400">MCQ: ${item.mcqCorrect}/10 • Desc Rubric: ${item.descMarks}/30</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // =========================================================================
+    // DASHBOARD RENDERING
+    // =========================================================================
+    function renderDashboard() {
+      stopTimer();
+      headerTimerBox.classList.add("hidden");
+      homeBtn.classList.add("hidden");
+
+      dashboardView.classList.remove("hidden");
+      examView.classList.add("hidden");
+      resultsView.classList.add("hidden");
+
+      const mcqTotal = QUESTION_BANK.filter((q) => q.type === "MCQ").length;
+      const descTotal = QUESTION_BANK.filter((q) => q.type === "DESC").length;
+      document.getElementById("total-mcq-count").textContent = String(mcqTotal);
+      document.getElementById("total-desc-count").textContent = String(descTotal);
+
+      const allCard = {
+        id: "ALL",
+        code: "All Modules Mix",
+        title: "Comprehensive VTU 1BCS305 Test (Modules 01–05)",
+        topics: [
+          "Balanced cross-module mix from Module 01 to Module 05",
+          "10 Randomized MCQs + 10 Randomized Descriptive Questions",
+          "Tests pointers, stacks, queues, linked lists, trees, graphs & hashing"
+        ],
+        accent: "from-indigo-500 via-purple-500 to-cyan-400"
+      };
+
+      const cards = [...MODULES_META, allCard];
+      moduleCardsGrid.innerHTML = cards
+        .map((mod) => {
+          const poolCount =
+            mod.id === "ALL"
+              ? QUESTION_BANK.length
+              : QUESTION_BANK.filter((q) => q.module === mod.id).length;
+
+          return `
+            <div class="group rounded-2xl border border-slate-800 bg-slate-900/90 hover:border-indigo-500/60 p-5 shadow-lg flex flex-col justify-between transition">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r ${mod.accent} text-white">
+                    ${mod.code}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-400">${poolCount} bank Qs</span>
+                </div>
+
+                <h3 class="text-base font-extrabold text-white leading-snug">${mod.title}</h3>
+
+                <ul class="space-y-1.5 text-xs text-slate-300">
+                  ${mod.topics.map((t) => `<li class="flex items-start gap-2"><span class="text-indigo-400 font-bold">•</span><span>${t}</span></li>`).join("")}
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                data-start-module="${mod.id}"
+                class="mt-5 w-full py-2.5 px-4 rounded-xl text-sm font-bold bg-slate-800 group-hover:bg-indigo-600 text-white border border-slate-700 group-hover:border-indigo-500 transition cursor-pointer"
+              >
+                Start 20-Question Test →
+              </button>
+            </div>
+          `;
+        })
+        .join("");
+
+      moduleCardsGrid.querySelectorAll("[data-start-module]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const modId = btn.getAttribute("data-start-module");
+          startExamSession(modId);
+        });
+      });
+
+      renderHistory();
+    }
+
+    // =========================================================================
+    // RANDOMIZED 20-QUESTION GENERATOR (10 MCQ + 10 DESCRIPTIVE)
+    // =========================================================================
+    function pickQuestionsFromPool(pool, targetCount, difficultyFocus, bloomFocus) {
+      let candidates = [...pool];
+
+      if (bloomFocus !== "All") {
+        const bloomMatches = candidates.filter((q) => q.bloom === bloomFocus);
+        if (bloomMatches.length >= targetCount) {
+          candidates = bloomMatches;
+        }
+      }
+
+      const selected = [];
+      const usedIds = new Set();
+
+      const addFrom = (list, countNeeded) => {
+        for (const item of shuffleArray(list)) {
+          if (selected.length >= targetCount || countNeeded <= 0) break;
+          if (!usedIds.has(item.id)) {
+            selected.push(item);
+            usedIds.add(item.id);
+            countNeeded--;
+          }
+        }
+      };
+
+      if (difficultyFocus !== "Balanced") {
+        const preferred = candidates.filter((q) => q.difficulty === difficultyFocus);
+        addFrom(preferred, targetCount);
+      }
+
+      // Fill remaining slots from candidates first, then full module/bank pool if needed
+      addFrom(candidates, targetCount - selected.length);
+      if (selected.length < targetCount) {
+        addFrom(pool, targetCount - selected.length);
+      }
+      if (selected.length < targetCount) {
+        const globalPool = QUESTION_BANK.filter((q) => q.type === pool[0]?.type);
+        addFrom(globalPool, targetCount - selected.length);
+      }
+
+      return selected.slice(0, targetCount);
+    }
+
+    function buildRandomizedMcq(rawQ, qNum) {
+      // Shuffle options a, b, c, d while tracking the new letter for the correct answer
+      const keys = ["a", "b", "c", "d"];
+      const shuffledKeys = shuffleArray(keys);
+      const shuffledOptions = {};
+      let newCorrectKey = rawQ.answer;
+
+      shuffledKeys.forEach((origKey, idx) => {
+        const targetLetter = keys[idx];
+        shuffledOptions[targetLetter] = rawQ.options[origKey];
+        if (origKey === rawQ.answer) {
+          newCorrectKey = targetLetter;
+        }
+      });
+
+      return {
+        ...rawQ,
+        examNumber: qNum,
+        marks: 1,
+        options: shuffledOptions,
+        answer: newCorrectKey
+      };
+    }
+
+    function generateExamQuestions(modId, difficultyFocus, bloomFocus) {
+      const modulePool =
+        modId === "ALL" ? QUESTION_BANK : QUESTION_BANK.filter((q) => q.module === modId);
+
+      const mcqPool = modulePool.filter((q) => q.type === "MCQ");
+      const descPool = modulePool.filter((q) => q.type === "DESC");
+
+      const pickedMcqs = pickQuestionsFromPool(mcqPool, 10, difficultyFocus, bloomFocus).map((q, i) =>
+        buildRandomizedMcq(q, i + 1)
+      );
+
+      const pickedDescs = pickQuestionsFromPool(descPool, 10, difficultyFocus, bloomFocus).map((q, i) => ({
+        ...q,
+        examNumber: 11 + i,
+        marks: 3
+      }));
+
+      return [...pickedMcqs, ...pickedDescs];
+    }
+
+    // =========================================================================
+    // TIMER CONTROLS
+    // =========================================================================
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerReadout() {
+      if (state.timerSetting === 0) {
+        headerTimerBox.classList.add("hidden");
+        return;
+      }
+      headerTimerBox.classList.remove("hidden");
+      headerTimerBox.classList.add("flex");
+
+      if (state.timerSetting > 0) {
+        timerModeBadge.textContent = state.timerPaused ? "PAUSED" : "LEFT";
+        headerTimerDisplay.textContent = formatTime(state.timerSeconds);
+        if (state.timerSeconds <= 120) {
+          headerTimerDisplay.classList.add("text-rose-400");
+          headerTimerDisplay.classList.remove("text-cyan-300");
+        } else {
+          headerTimerDisplay.classList.remove("text-rose-400");
+          headerTimerDisplay.classList.add("text-cyan-300");
+        }
+      } else {
+        timerModeBadge.textContent = state.timerPaused ? "PAUSED" : "ELAPSED";
+        headerTimerDisplay.textContent = formatTime(state.timerSeconds);
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerPaused = false;
+      headerPauseBtn.textContent = "Pause";
+
+      if (state.timerSetting === 0) {
+        state.timerSeconds = 0;
+        headerTimerBox.classList.add("hidden");
+        return;
+      }
+
+      if (state.timerSetting > 0) {
+        state.timerSeconds = state.timerSetting;
+      } else {
+        state.timerSeconds = 0;
+      }
+      updateTimerReadout();
+
+      state.timerInterval = setInterval(() => {
+        if (state.timerPaused) return;
+        state.elapsedSeconds += 1;
+
+        if (state.timerSetting > 0) {
+          state.timerSeconds -= 1;
+          updateTimerReadout();
+          if (state.timerSeconds <= 0) {
+            stopTimer();
+            showToast("Time is up! Submitting your examination.");
+            finalizeSubmission();
+          }
+        } else {
+          state.timerSeconds += 1;
+          updateTimerReadout();
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // EXAM SESSION & RENDERING
+    // =========================================================================
+    function startExamSession(modId) {
+      state.selectedModule = modId;
+      state.timerSetting = Number(timerDurationSelect.value);
+      state.difficultyFocus = difficultyFilterSelect.value;
+      state.bloomFocus = bloomFilterSelect.value;
+      state.questions = generateExamQuestions(modId, state.difficultyFocus, state.bloomFocus);
+      state.currentIndex = 0;
+      state.responses = {};
+      state.descSelfRatings = {};
+      state.elapsedSeconds = 0;
+
+      dashboardView.classList.add("hidden");
+      resultsView.classList.add("hidden");
+      examView.classList.remove("hidden");
+      homeBtn.classList.remove("hidden");
+
+      const modObj = MODULES_META.find((m) => m.id === modId);
+      examModuleBadge.textContent = modId === "ALL" ? "All Modules Mix" : modObj.code;
+      examTitle.textContent =
+        modId === "ALL"
+          ? "VTU 1BCS305 — Comprehensive Practice Test (20 Questions)"
+          : `${modObj.code} — ${modObj.title}`;
+
+      startTimer();
+      renderNavigator();
+      renderActiveQuestion();
+      updateExamProgress();
+      showToast("Generated 20 fresh questions (10 MCQ + 10 Descriptive).");
+    }
+
+    function updateExamProgress() {
+      const total = state.questions.length;
+      const attempted = state.questions.filter(isQuestionAttempted).length;
+      const pct = Math.round((attempted / total) * 100);
+
+      answeredProgressText.textContent = `${attempted} of ${total} questions attempted`;
+      progressPercentText.textContent = `${pct}%`;
+      examProgressBar.style.width = `${pct}%`;
+    }
+
+    function renderNavigator() {
+      const renderGroup = (container, startIdx, endIdx) => {
+        container.innerHTML = "";
+        for (let i = startIdx; i < endIdx; i++) {
+          const q = state.questions[i];
+          const isCurrent = i === state.currentIndex;
+          const isAttempted = isQuestionAttempted(q);
+
+          let cls = "bg-slate-800/80 text-slate-300 border-slate-700 hover:border-indigo-400";
+          if (isCurrent) {
+            cls = "bg-indigo-600 text-white border-indigo-400 shadow-md shadow-indigo-600/30";
+          } else if (isAttempted) {
+            cls = "bg-emerald-500/20 text-emerald-300 border-emerald-500/40";
+          }
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `nav-pill h-9 rounded-lg text-xs font-bold border ${cls}`;
+          btn.textContent = String(q.examNumber);
+          btn.addEventListener("click", () => {
+            saveCurrentTextareaDraft();
+            state.currentIndex = i;
+            renderNavigator();
+            renderActiveQuestion();
+          });
+          container.appendChild(btn);
+        }
+      };
+
+      renderGroup(mcqNavGrid, 0, 10);
+      renderGroup(descNavGrid, 10, 20);
+    }
+
+    function saveCurrentTextareaDraft() {
+      const q = state.questions[state.currentIndex];
+      if (q && q.type === "DESC") {
+        state.responses[q.id] = descAnswerTextarea.value;
+      }
+    }
+
+    function renderActiveQuestion() {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+
+      const isMcq = q.type === "MCQ";
+      examSectionLabel.textContent = isMcq
+        ? "Section A: Multiple-Choice Questions (Q1–Q10 • 1 Mark Each)"
+        : "Section B: Descriptive Questions (Q11–Q20 • 3 Marks Each)";
+
+      qNumberBadge.textContent = `Question ${q.examNumber} / 20`;
+      qTypeBadge.textContent = isMcq ? "MCQ • 1 Mark" : "Descriptive • 3 Marks";
+      qModuleTag.textContent = `${q.module.replace("M", "Module 0")}`;
+
+      qDifficultyBadge.textContent = q.difficulty;
+      qDifficultyBadge.className = `px-2.5 py-1 rounded-lg text-xs font-bold ${getDifficultyBadgeClasses(q.difficulty)}`;
+
+      qBloomBadge.textContent = `Bloom: ${q.bloom}`;
+      qPromptText.textContent = q.prompt;
+      qHintText.textContent = isMcq
+        ? "Select one option (a, b, c, or d). Your choice is saved automatically."
+        : "Provide a clear, structured written answer covering definitions, steps, or complexities.";
+
+      if (isMcq) {
+        mcqOptionsContainer.classList.remove("hidden");
+        descInputContainer.classList.add("hidden");
+
+        const selectedVal = state.responses[q.id] || "";
+        const letters = ["a", "b", "c", "d"];
+
+        mcqOptionsContainer.innerHTML = letters
+          .map((letter) => {
+            const checked = selectedVal === letter;
+            const activeStyle = checked
+              ? "border-indigo-500 bg-indigo-500/15 text-white shadow-md shadow-indigo-500/10"
+              : "border-slate-800 bg-slate-950/70 text-slate-200 hover:border-slate-600 hover:bg-slate-900";
+
+            return `
+              <button
+                type="button"
+                data-mcq-choice="${letter}"
+                class="option-card w-full text-left rounded-xl border ${activeStyle} p-3.5 sm:p-4 flex items-start gap-3.5 cursor-pointer"
+              >
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold uppercase shrink-0 ${
+                  checked ? "bg-indigo-600 text-white" : "bg-slate-800 text-indigo-300 border border-slate-700"
+                }">
+                  ${letter}
+                </span>
+                <span class="text-sm sm:text-base leading-snug pt-0.5">${q.options[letter]}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        mcqOptionsContainer.querySelectorAll("[data-mcq-choice]").forEach((optBtn) => {
+          optBtn.addEventListener("click", () => {
+            const choice = optBtn.getAttribute("data-mcq-choice");
+            state.responses[q.id] = choice;
+            renderActiveQuestion();
+            renderNavigator();
+            updateExamProgress();
+          });
+        });
+      } else {
+        mcqOptionsContainer.classList.add("hidden");
+        descInputContainer.classList.remove("hidden");
+
+        const currentText = state.responses[q.id] || "";
+        descAnswerTextarea.value = currentText;
+        const words = currentText.trim() ? currentText.trim().split(/\s+/).length : 0;
+        descWordCount.textContent = `${words} ${words === 1 ? "word" : "words"}`;
+      }
+
+      prevQBtn.disabled = state.currentIndex === 0;
+      nextQBtn.textContent = state.currentIndex === state.questions.length - 1 ? "Review & Submit →" : "Next Question →";
+    }
+
+    // =========================================================================
+    // SUBMISSION, RUBRIC SCORING & RESULTS VIEW
+    // =========================================================================
+    function openSubmitModal() {
+      saveCurrentTextareaDraft();
+      const total = state.questions.length;
+      const attempted = state.questions.filter(isQuestionAttempted).length;
+      const unattempted = total - attempted;
+
+      submitModalSummary.textContent = `You have attempted ${attempted} out of ${total} questions (10 MCQs and 10 Descriptive). Once submitted, you will see your score, rubric breakdown, and full answer explanations.`;
+
+      if (unattempted > 0) {
+        submitModalWarning.classList.remove("hidden");
+        submitModalWarning.textContent = `Note: ${unattempted} question${unattempted > 1 ? "s are" : " is"} still unattempted.`;
+      } else {
+        submitModalWarning.classList.add("hidden");
+      }
+
+      submitModal.classList.remove("hidden");
+    }
+
+    function computeKeywordScore(userText, keywords = []) {
+      if (!userText || !userText.trim()) return { ratio: 0, matched: [] };
+      const lower = userText.toLowerCase();
+      const matched = keywords.filter((kw) => lower.includes(kw.toLowerCase()));
+      if (!keywords.length) {
+        return { ratio: userText.trim().length >= 25 ? 0.67 : 0.33, matched: [] };
+      }
+      const ratio = Math.min(1, matched.length / Math.max(2, Math.ceil(keywords.length * 0.5)));
+      return { ratio, matched };
+    }
+
+    function getDescriptiveMarks(q) {
+      const rating = state.descSelfRatings[q.id];
+      if (rating === "full") return 3;
+      if (rating === "partial") return 1.5;
+      if (rating === "none") return 0;
+
+      // Default keyword-assisted estimate when user hasn't manually overridden self-rating
+      const text = state.responses[q.id] || "";
+      if (!text.trim()) return 0;
+      const { ratio } = computeKeywordScore(text, q.keywords);
+      if (ratio >= 0.75) return 3;
+      if (ratio >= 0.35) return 1.5;
+      return text.trim().length >= 20 ? 1 : 0.5;
+    }
+
+    function finalizeSubmission() {
+      submitModal.classList.add("hidden");
+      saveCurrentTextareaDraft();
+      stopTimer();
+      headerTimerBox.classList.add("hidden");
+
+      examView.classList.add("hidden");
+      resultsView.classList.remove("hidden");
+      homeBtn.classList.remove("hidden");
+
+      renderResultsAnalytics("ALL");
+
+      const mcqCorrect = state.questions
+        .filter((q) => q.type === "MCQ" && state.responses[q.id] === q.answer).length;
+      const descMarks = state.questions
+        .filter((q) => q.type === "DESC")
+        .reduce((sum, q) => sum + getDescriptiveMarks(q), 0);
+      const totalScore = Number((mcqCorrect + descMarks).toFixed(1));
+      const pct = Math.round((totalScore / 40) * 100);
+
+      saveAttemptToHistory({
+        moduleShort: state.selectedModule === "ALL" ? "All Modules" : state.selectedModule,
+        score: totalScore,
+        maxScore: 40,
+        pct,
+        mcqCorrect,
+        descMarks: Number(descMarks.toFixed(1)),
+        dateStr: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+    }
+
+    function renderResultsAnalytics(reviewFilter = "ALL") {
+      const mcqs = state.questions.filter((q) => q.type === "MCQ");
+      const descs = state.questions.filter((q) => q.type === "DESC");
+
+      let mcqCorrect = 0;
+      mcqs.forEach((q) => {
+        if (state.responses[q.id] === q.answer) mcqCorrect += 1;
+      });
+
+      const descMarks = descs.reduce((acc, q) => acc + getDescriptiveMarks(q), 0);
+      const totalScore = Number((mcqCorrect + descMarks).toFixed(1));
+      const pct = Math.round((totalScore / 40) * 100);
+
+      resModuleBadge.textContent = getModuleLabel(state.selectedModule);
+      resTotalScore.textContent = `${totalScore} / 40`;
+      resPercentage.textContent = `${pct}% Score`;
+      resMcqScore.textContent = `${mcqCorrect} / 10`;
+      resMcqDetail.textContent = `${mcqCorrect} correct • ${10 - mcqCorrect} incorrect/blank`;
+      resDescScore.textContent = `${Number(descMarks.toFixed(1))} / 30`;
+      resDescDetail.textContent = "Adjust self-rating below to refine score";
+      resTimeTaken.textContent = formatTime(state.elapsedSeconds);
+
+      let perfLabel = "Needs Revision";
+      let perfClass = "bg-rose-500/20 text-rose-300 border border-rose-500/30";
+      let perfNote = "Review the model explanations and key VTU definitions below, then start a fresh randomized set.";
+
+      if (pct >= 80) {
+        perfLabel = "Exam Ready • Distinction Level";
+        perfClass = "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+        perfNote = "Strong command of this module's concepts, traversals, and structures. Try another module or a harder mix.";
+      } else if (pct >= 55) {
+        perfLabel = "Good Progress • Keep Practicing";
+        perfClass = "bg-amber-500/20 text-amber-300 border border-amber-500/30";
+        perfNote = "Solid foundation with a few gaps in edge cases or descriptive key points. Retake with fresh questions to lock it in.";
+      }
+
+      resPerformancePill.textContent = perfLabel;
+      resPerformancePill.className = `px-3 py-1 rounded-full text-xs font-bold ${perfClass}`;
+      resSummaryNote.textContent = perfNote;
+
+      // Difficulty breakdown
+      const diffs = ["Easy", "Medium", "Hard"];
+      difficultyBreakdownList.innerHTML = diffs
+        .map((d) => {
+          const items = state.questions.filter((q) => q.difficulty === d);
+          if (!items.length) return "";
+          let earned = 0;
+          let possible = 0;
+          items.forEach((q) => {
+            possible += q.marks;
+            if (q.type === "MCQ") {
+              if (state.responses[q.id] === q.answer) earned += 1;
+            } else {
+              earned += getDescriptiveMarks(q);
+            }
+          });
+          const dPct = possible ? Math.round((earned / possible) * 100) : 0;
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-slate-200">${d} (${items.length} Qs)</span>
+                <span class="text-slate-400">${Number(earned.toFixed(1))} / ${possible} pts (${dPct}%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden">
+                <div class="h-full bg-indigo-500" style="width: ${dPct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Module & Bloom breakdown
+      const modCounts = {};
+      const bloomCounts = {};
+      state.questions.forEach((q) => {
+        const mLabel = q.module.replace("M", "Module 0");
+        modCounts[mLabel] = (modCounts[mLabel] || 0) + 1;
+        bloomCounts[q.bloom] = (bloomCounts[q.bloom] || 0) + 1;
+      });
+
+      moduleBloomBreakdownList.innerHTML = `
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold text-indigo-300 uppercase">Questions by Module</div>
+          <div class="flex flex-wrap gap-2">
+            ${Object.entries(modCounts)
+              .map(
+                ([k, v]) =>
+                  `<span class="px-2.5 py-1 rounded-lg text-xs bg-slate-950 border border-slate-800 text-slate-200 font-semibold">${k}: ${v}</span>`
+              )
+              .join("")}
+          </div>
+        </div>
+        <div class="space-y-1.5 pt-2">
+          <div class="text-xs font-bold text-violet-300 uppercase">Questions by Bloom's Level</div>
+          <div class="flex flex-wrap gap-2">
+            ${Object.entries(bloomCounts)
+              .map(
+                ([k, v]) =>
+                  `<span class="px-2.5 py-1 rounded-lg text-xs bg-slate-950 border border-slate-800 text-slate-200 font-semibold">${k}: ${v}</span>`
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+
+      // Question-by-question review cards
+      const filteredQs = state.questions.filter((q) => {
+        if (reviewFilter === "MCQ") return q.type === "MCQ";
+        if (reviewFilter === "DESC") return q.type === "DESC";
+        if (reviewFilter === "IMPROVE") {
+          if (q.type === "MCQ") return state.responses[q.id] !== q.answer;
+          return getDescriptiveMarks(q) < 2;
+        }
+        return true;
+      });
+
+      if (!filteredQs.length) {
+        resultsReviewList.innerHTML = `<p class="text-sm text-slate-400 py-4">No questions match this filter.</p>`;
+        return;
+      }
+
+      resultsReviewList.innerHTML = filteredQs
+        .map((q) => {
+          if (q.type === "MCQ") {
+            const userAns = state.responses[q.id] || "";
+            const isRight = userAns === q.answer;
+            const statusPill = isRight
+              ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">✓ Correct (+1)</span>`
+              : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">✗ ${userAns ? "Incorrect" : "Unattempted"} (0)</span>`;
+
+            return `
+              <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-extrabold text-white bg-slate-800 px-2.5 py-1 rounded-lg">Q${q.examNumber} • MCQ</span>
+                    <span class="text-xs font-semibold text-slate-400">${q.module.replace("M", "Module 0")}</span>
+                    <span class="px-2 py-0.5 rounded text-[11px] font-bold ${getDifficultyBadgeClasses(q.difficulty)}">${q.difficulty}</span>
+                    <span class="text-[11px] text-violet-300 font-semibold">${q.bloom}</span>
+                  </div>
+                  ${statusPill}
+                </div>
+
+                <p class="text-sm sm:text-base font-bold text-white">${q.prompt}</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                  ${["a", "b", "c", "d"]
+                    .map((opt) => {
+                      const isCorrectOpt = opt === q.answer;
+                      const isUserOpt = opt === userAns;
+                      let boxCls = "border-slate-800 bg-slate-900/70 text-slate-300";
+                      if (isCorrectOpt) {
+                        boxCls = "border-emerald-500/60 bg-emerald-500/15 text-emerald-200 font-semibold";
+                      } else if (isUserOpt && !isCorrectOpt) {
+                        boxCls = "border-rose-500/60 bg-rose-500/15 text-rose-200";
+                      }
+                      return `<div class="rounded-lg border ${boxCls} px-3 py-2"><strong class="uppercase">${opt})</strong> ${q.options[opt]}</div>`;
+                    })
+                    .join("")}
+                </div>
+
+                <div class="rounded-lg bg-slate-900 border border-slate-800 p-3 text-xs sm:text-sm text-slate-300">
+                  <strong class="text-indigo-300">Explanation:</strong> ${q.explanation}
+                </div>
+              </div>
+            `;
+          } else {
+            const userText = state.responses[q.id] || "";
+            const { matched } = computeKeywordScore(userText, q.keywords || []);
+            const earned = getDescriptiveMarks(q);
+            const currentRating = state.descSelfRatings[q.id] || "";
+
+            return `
+              <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-extrabold text-white bg-slate-800 px-2.5 py-1 rounded-lg">Q${q.examNumber} • Descriptive</span>
+                    <span class="text-xs font-semibold text-slate-400">${q.module.replace("M", "Module 0")}</span>
+                    <span class="px-2 py-0.5 rounded text-[11px] font-bold ${getDifficultyBadgeClasses(q.difficulty)}">${q.difficulty}</span>
+                    <span class="text-[11px] text-violet-300 font-semibold">${q.bloom}</span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                    ${Number(earned.toFixed(1))} / 3 Marks
+                  </span>
+                </div>
+
+                <p class="text-sm sm:text-base font-bold text-white">${q.prompt}</p>
+
+                <div class="rounded-lg bg-slate-900 border border-slate-800 p-3 space-y-1">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Your Written Answer</div>
+                  <p class="text-xs sm:text-sm text-slate-200 whitespace-pre-line">${
+                    userText.trim() ? userText : "<span class='italic text-slate-500'>No answer entered.</span>"
+                  }</p>
+                  ${
+                    matched.length
+                      ? `<div class="text-[11px] text-emerald-300 pt-1">Key terms detected: ${matched.join(", ")}</div>`
+                      : ""
+                  }
+                </div>
+
+                <div class="rounded-lg bg-indigo-950/35 border border-indigo-500/30 p-3 space-y-1">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-300">Model Exam Answer</div>
+                  <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${q.modelAnswer}</p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+                  <span class="text-slate-400 font-semibold">Self-Grade Rubric:</span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" data-self-rate="${q.id}:full" class="px-2.5 py-1 rounded-lg border font-bold ${
+                      currentRating === "full"
+                        ? "bg-emerald-600 text-white border-emerald-500"
+                        : "bg-slate-900 text-slate-300 border-slate-700 hover:border-emerald-400"
+                    }">Full (3m)</button>
+                    <button type="button" data-self-rate="${q.id}:partial" class="px-2.5 py-1 rounded-lg border font-bold ${
+                      currentRating === "partial"
+                        ? "bg-amber-600 text-white border-amber-500"
+                        : "bg-slate-900 text-slate-300 border-slate-700 hover:border-amber-400"
+                    }">Partial (1.5m)</button>
+                    <button type="button" data-self-rate="${q.id}:none" class="px-2.5 py-1 rounded-lg border font-bold ${
+                      currentRating === "none"
+                        ? "bg-rose-600 text-white border-rose-500"
+                        : "bg-slate-900 text-slate-300 border-slate-700 hover:border-rose-400"
+                    }">0m</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        })
+        .join("");
+
+      resultsReviewList.querySelectorAll("[data-self-rate]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [qid, rating] = btn.getAttribute("data-self-rate").split(":");
+          state.descSelfRatings[qid] = rating;
+          const activeFilterBtn = document.querySelector(".review-filter-btn.bg-indigo-600");
+          const currentFilter = activeFilterBtn ? activeFilterBtn.getAttribute("data-review-filter") : "ALL";
+          renderResultsAnalytics(currentFilter);
+        });
+      });
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    homeBtn.addEventListener("click", () => {
+      renderDashboard();
+    });
+
+    backToModulesBtn.addEventListener("click", () => {
+      renderDashboard();
+    });
+
+    retakeFreshBtn.addEventListener("click", () => {
+      startExamSession(state.selectedModule);
+    });
+
+    reshuffleTestBtn.addEventListener("click", () => {
+      startExamSession(state.selectedModule);
+    });
+
+    themeToggleBtn.addEventListener("click", () => {
+      applyTheme(!state.isLightTheme);
+    });
+
+    headerPauseBtn.addEventListener("click", () => {
+      state.timerPaused = !state.timerPaused;
+      headerPauseBtn.textContent = state.timerPaused ? "Resume" : "Pause";
+      updateTimerReadout();
+    });
+
+    prevQBtn.addEventListener("click", () => {
+      saveCurrentTextareaDraft();
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderNavigator();
+        renderActiveQuestion();
+      }
+    });
+
+    nextQBtn.addEventListener("click", () => {
+      saveCurrentTextareaDraft();
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex += 1;
+        renderNavigator();
+        renderActiveQuestion();
+      } else {
+        openSubmitModal();
+      }
+    });
+
+    clearQBtn.addEventListener("click", () => {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+      delete state.responses[q.id];
+      if (q.type === "DESC") {
+        descAnswerTextarea.value = "";
+        descWordCount.textContent = "0 words";
+      }
+      renderActiveQuestion();
+      renderNavigator();
+      updateExamProgress();
+      showToast(`Cleared response for Question ${q.examNumber}.`);
+    });
+
+    descAnswerTextarea.addEventListener("input", () => {
+      const q = state.questions[state.currentIndex];
+      if (!q || q.type !== "DESC") return;
+      state.responses[q.id] = descAnswerTextarea.value;
+      const words = descAnswerTextarea.value.trim() ? descAnswerTextarea.value.trim().split(/\s+/).length : 0;
+      descWordCount.textContent = `${words} ${words === 1 ? "word" : "words"}`;
+      renderNavigator();
+      updateExamProgress();
+    });
+
+    openSubmitModalBtn.addEventListener("click", openSubmitModal);
+
+    cancelSubmitBtn.addEventListener("click", () => {
+      submitModal.classList.add("hidden");
+    });
+
+    confirmSubmitBtn.addEventListener("click", finalizeSubmission);
+
+    document.querySelectorAll(".review-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".review-filter-btn").forEach((b) => {
+          b.classList.remove("bg-indigo-600", "text-white");
+          b.classList.add("bg-slate-800", "text-slate-300");
+        });
+        btn.classList.remove("bg-slate-800", "text-slate-300");
+        btn.classList.add("bg-indigo-600", "text-white");
+        renderResultsAnalytics(btn.getAttribute("data-review-filter"));
+      });
+    });
+
+    document.getElementById("clear-history-btn").addEventListener("click", () => {
+      state.history = [];
+      try {
+        localStorage.removeItem(STORAGE_KEYS.HISTORY);
+      } catch (_) {}
+      renderHistory();
+      showToast("Cleared recent attempt history.");
+    });
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    try {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      if (savedTheme === "light") {
+        applyTheme(true);
+      }
+    } catch (_) {}
+
+    loadHistory();
+    renderDashboard();
+  </script>
+</body>
+</html>
