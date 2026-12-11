@@ -1,2 +1,1 @@
-# DSA
-AN INTERACTIVE WEB
+DSA Practice PortalAn interactive web-based quiz and practice exam portal for Data Structures (VTU — 1BCS305), featuring instant answer feedback, score tracking, and study review tools.Live DemoView Live Demo   FeaturesInteractive multiple-choice and practice questions for Data StructuresInstant feedback, explanations, and live score trackingBuilt with HTML, CSS, and JavaScript for easy browser access
